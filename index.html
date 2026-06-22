@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIOS Sedekah - Toko Sembako Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .product-img {
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+        }
+        
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-store text-purple-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">KIOS <span class="text-purple-600">Sedekah</span></h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="hover:text-purple-600 transition">Beranda</a>
+                    <a href="#produk" class="hover:text-purple-600 transition">Produk</a>
+                    <a href="#kontak" class="hover:text-purple-600 transition">Kontak</a>
+                    <button class="relative">
+                        <i class="fas fa-shopping-cart text-purple-600 text-xl"></i>
+                        <span id="cartCount" class="cart-badge absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                    </button>
+                </div>
+                <button id="mobileMenu" class="md:hidden">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenuDropdown" class="hidden md:hidden bg-white shadow-lg">
+        <div class="px-4 py-2">
+            <a href="#beranda" class="block py-2 hover:text-purple-600">Beranda</a>
+            <a href="#produk" class="block py-2 hover:text-purple-600">Produk</a>
+            <a href="#kontak" class="block py-2 hover:text-purple-600">Kontak</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 slide-in">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Selamat Datang di KIOS Sedekah</h2>
+                    <p class="text-lg mb-6">Toko sembako terlengkap dan terpercaya di Harapan Mulya, Medan Satria</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <a href="#produk" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition text-center">
+                            <i class="fas fa-shopping-bag mr-2"></i>Belanja Sekarang
+                        </a>
+                        <a href="https://wa.me/6289505670423" class="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition text-center">
+                            <i class="fab fa-whatsapp mr-2"></i>WhatsApp Kami
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-10 md:mt-0">
+                    <div class="floating">
+                        <i class="fas fa-shopping-basket text-9xl opacity-20"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <i class="fas fa-truck text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold mb-2">Pengiriman Cepat</h3>
+                    <p class="text-gray-600 text-sm">Kirim ke seluruh area Bekasi</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-check-circle text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold mb-2">Produk Berkualitas</h3>
+                    <p class="text-gray-600 text-sm">100% produk original</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-tags text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold mb-2">Harga Terjangkau</h3>
+                    <p class="text-gray-600 text-sm">Harga bersahabat</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-headset text-4xl text-purple-600 mb-3"></i>
+                    <h3 class="font-semibold mb-2">Layanan 24/7</h3>
+                    <p class="text-gray-600 text-sm">Siap melayani kapan saja</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produk" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Produk Kami</h2>
+            
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="filterProducts('all')" class="category-btn bg-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-700 transition">Semua</button>
+                <button onclick="filterProducts('mie')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition">Mie Instan</button>
+                <button onclick="filterProducts('minuman')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition">Minuman</button>
+                <button onclick="filterProducts('detergen')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition">Detergen</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Hubungi Kami</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-8 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-6">Informasi Kontak</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-purple-600 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">Alamat:</p>
+                                <p class="text-gray-600">QXCR+HQ6, Jl. Kp. Kandang, RT.002/RW.008, Harapan Mulya, Kecamatan Medan Satria, Kota Bekasi, Jawa Barat 17143</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-purple-600 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">Telepon:</p>
+                                <a href="tel:+6289505670423" class="text-purple-600 hover:underline">+62 895-0567-0423</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp text-purple-600 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">WhatsApp:</p>
+                                <a href="https://wa.me/6289505670423" class="text-purple-600 hover:underline">+62 895-0567-0423</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-purple-600 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">Jam Buka:</p>
+                                <p class="text-gray-600">Senin - Minggu: 06:00 - 22:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-6">Kirim Pesan</h3>
+                    <form onsubmit="sendMessage(event)">
+                        <div class="mb-4">
+                            <input type="text" placeholder="Nama Anda" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-600">
+                        </div>
+                        <div class="mb-4">
+                            <input type="tel" placeholder="Nomor WhatsApp" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-600">
+                        </div>
+                        <div class="mb-4">
+                            <textarea placeholder="Pesan Anda" rows="4" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Kirim via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center items-center mb-4">
+                <i class="fas fa-store text-2xl mr-2"></i>
+                <h3 class="text-xl font-bold">KIOS Sedekah</h3>
+            </div>
+            <p class="mb-4">Melayani dengan sepenuh hati untuk kebutuhan sehari-hari Anda</p>
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="https://wa.me/6289505670423" class="hover:text-purple-400 transition">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </a>
+                <a href="#" class="hover:text-purple-400 transition">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <a href="#" class="hover:text-purple-400 transition">
+                    <i class="fab fa-facebook text-2xl"></i>
+                </a>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2024 KIOS Sedekah. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Products data
+        const products = [
+            // Mie Instan
+            {
+                id: 1,
+                name: "Indomie Goreng",
+                category: "mie",
+                price: "3.500",
+                image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&h=300&fit=crop",
+                description: "Mie goreng instant kesukaan keluarga"
+            },
+            {
+                id: 2,
+                name: "Indomie Rebus Ayam Bawang",
+                category: "mie",
+                price: "3.000",
+                image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop",
+                description: "Mie rebus dengan kuah ayam bawang"
+            },
+            {
+                id: 3,
+                name: "Indomie Rebus Soto",
+                category: "mie",
+                price: "3.000",
+                image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop",
+                description: "Mie rebus rasa soto khas Indonesia"
+            },
+            // Minuman
+            {
+                id: 4,
+                name: "Coca Cola 390ml",
+                category: "minuman",
+                price: "5.000",
+                image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=300&fit=crop",
+                description: "Minuman bersoda segar"
+            },
+            {
+                id: 5,
+                name: "Sprite 390ml",
+                category: "minuman",
+                price: "5.000",
+                image: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400&h=300&fit=crop",
+                description: "Minuman soda lemon lime"
+            },
+            {
+                id: 6,
+                name: "Teh Pucuk Harum 350ml",
+                category: "minuman",
+                price: "4.000",
+                image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop",
+                description: "Teh kemasan segar alami"
+            },
+            {
+                id: 7,
+                name: "Teh Botol Sosro 450ml",
+                category: "minuman",
+                price: "4.500",
+                image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=300&fit=crop",
+                description: "Teh asli Indonesia"
+            },
+            // Detergen
+            {
+                id: 8,
+                name: "Rinso Anti Noda 800g",
+                category: "detergen",
+                price: "18.000",
+                image: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=400&h=300&fit=crop",
+                description: "Detergen bubuk anti noda membandel"
+            },
+            {
+                id: 9,
+                name: "Attack Jaz1 800g",
+                category: "detergen",
+                price: "16.000",
+                image: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400&h=300&fit=crop",
+                description: "Detergen konsentrat hemat"
+            },
+            {
+                id: 10,
+                name: "Daia Lemon 800g",
+                category: "detergen",
+                price: "15.000",
+                image: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=400&h=300&fit=crop",
+                description: "Detergen wangi lemon segar"
+            },
+            {
+                id: 11,
+                name: "Molto Ultra 800ml",
+                category: "detergen",
+                price: "12.000",
+                image: "https://images.unsplash.com/photo-1582735689345-c5f463661c80?w=400&h=300&fit=crop",
+                description: "Pelembut & pewangi pakaian"
+            },
+            {
+                id: 12,
+                name: "Sunlight Jeruk Nipis 800ml",
+                category: "detergen",
+                price: "14.000",
+                image: "https://images.unsplash.com/photo-1609205807890-525d76af4d61?w=400&h=300&fit=crop",
+                description: "Sabun pencuci piring anti bakteri"
+            }
+        ];
+
+        let cart = [];
+
+        // Render products
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg card-hover">
+                    <div class="product-img" style="background-image: url('${product.image}')"></div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-purple-600 font-bold text-lg">Rp ${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-purple-600 text-white px-3 py-2 rounded-lg hover:bg-purple-700 transition">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            // Update button styles
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-purple-600', 'text-white');
+            
+            renderProducts(category);
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            showNotification('Produk ditambahkan ke keranjang!');
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 slide-in';
+            notification.innerHTML = `<i class="fas fa-check-circle mr-2"></i>${message}`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Send message via WhatsApp
+        function sendMessage(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form[0].value;
+            const phone = form[1].value;
+            const message = form[2].value;
+            
+            const whatsappMessage = `Halo KIOS Sedekah,%0A%0ANama: ${name}%0ANo. HP: ${phone}%0APesan: ${message}`;
+            window.open(`https://wa.me/6289505670423?text=${whatsappMessage}`, '_blank');
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenu').addEventListener('click', function() {
+            const dropdown = document.getElementById('mobileMenuDropdown');
+            dropdown.classList.toggle('hidden');
+        });
+
+        // Initial render
+        renderProducts();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
